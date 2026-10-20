@@ -6,6 +6,15 @@
   --headings: #23F0C7;
 }
 
+@font-face {
+  font-family: AmeliaFont;
+  src: url(https://cdn.hackclub.com/01a15b2a-b473-71b5-b9c9-ba96ac5db77d/Melia_font-Regular.woff2);
+}
+
+.ami-font {
+  font-family: AmeliaFont;
+}
+
 body {
   background-color: var(--primary-bg-color);
   margin: 0;

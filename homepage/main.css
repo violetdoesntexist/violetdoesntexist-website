@@ -6,6 +6,10 @@
   --headings: #23F0C7;
 }
 
+@font-face {
+  font-family: AmeliaFont;
+  src: url(https://cdn.hackclub.com/01a15b2a-b473-71b5-b9c9-ba96ac5db77d/Melia_font-Regular.woff2);
+}
 
 body {
   background-color:  var(--primary-bg-color);
@@ -13,6 +17,10 @@ body {
   height: 100vh;
 
 
+}
+
+.ami-font {
+  font-family: AmeliaFont;
 }
 
 h1 {
@@ -191,18 +199,9 @@ cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4
 
 .ai-text {
   font-size: 2vw;
-  color: var(--text-color);
+  color: var(--headings);
   text-align: center;
-  font-family: "Google Sans Flex", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 650;
-  font-style: normal;
-  line-height: 1em;
-  font-variation-settings:
-    "slnt" 0,
-    "wdth" 100,
-    "GRAD" 22,
-    "ROND" 55;
+  font-family: "AmeliaFont"
 }
 
 .stamps {

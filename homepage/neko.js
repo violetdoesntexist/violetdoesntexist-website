@@ -4,8 +4,9 @@
   const isReducedMotion =
     window.matchMedia(`(prefers-reduced-motion: reduce)`) === true ||
     window.matchMedia(`(prefers-reduced-motion: reduce)`).matches === true;
+  const isMobileOrTouch = window.matchMedia("(max-width: 500px), (hover: none)").matches;
 
-  if (isReducedMotion) return;
+  if (isReducedMotion || isMobileOrTouch) return;
 
   const nekoEl = document.createElement("div");
 

@@ -94,8 +94,26 @@ a {
 }
 
 @media only screen and (max-width:580px) { 
-  h1 {font-size: 8vw;}
-  .social-button {font-size: 200%;}
+  h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .social-buttons-contain {
+    width: 90%;
+    max-width: 32rem;
+    margin: 0 auto 1rem;
+  }
+
+  .social-buttons-contain > a {
+    display: block;
+  }
+
+  .social-button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: clamp(1rem, 5vw, 1.25rem);
+  }
 }
 
 .social-button:hover {

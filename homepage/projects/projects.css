@@ -151,12 +151,53 @@ h1 {
 }
 
 @media only screen and (max-width:580px) { 
-  h1 {font-size: 8vw;}
-  .heading-project {font-size: 6vw;}
-  .project-paragraph {font-size: 4.5vw; border-radius: 25px;}
-  .project-button {font-size: 4vw; border-radius: 25px; margin-top: 3%; width: 95%;}
-  .container-project {border-radius: 25px;}
-  .project-buttons-contain {flex-direction: column; }
+  h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .heading-project {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+  }
+
+  .project-paragraph {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(1rem, 4.5vw, 1.25rem);
+    line-height: 1.35;
+    border-radius: 25px;
+    padding: 1rem;
+  }
+
+  .project-button {
+    box-sizing: border-box;
+    width: 100%;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    border-radius: 25px;
+    margin-top: 0;
+    padding: 0.8rem 1rem;
+  }
+
+  .container-project {
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    margin-left: 4%;
+    margin-right: 4%;
+    padding: 1rem;
+    border-radius: 25px;
+  }
+
+  .project-buttons-contain {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-buttons-contain > a {
+    display: block;
+    width: 100%;
+  }
 }
 
 .project-button:hover {

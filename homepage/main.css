@@ -137,11 +137,38 @@ h1.box {
 }
 
 @media only screen and (max-width:580px) { 
-  .button {width: 100%; margin-right: 0%; margin-top: 5%; font-size: 5vw}
-  .buttons-contain {flex-direction: column; margin-top: 0%; margin-bottom: 0%; }
-  h1 {font-size: 6vw;}
-  .text-paragraphs {font-size: 5vw}
-  .stamps { opacity: 0; display: none;}
+  .button {
+    width: 100%;
+    margin-right: 0;
+    margin-top: 5%;
+    font-size: clamp(1rem, 5vw, 1.25rem);
+  }
+
+  .buttons-contain {
+    flex-direction: column;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+  }
+
+  .text-paragraphs {
+    box-sizing: border-box;
+    width: 90%;
+    padding: 1rem;
+    font-size: clamp(1rem, 4.5vw, 1.25rem);
+    line-height: 1.35;
+  }
+
+  .stamps {
+    display: none;
+  }
 }
  
 .background {
@@ -156,7 +183,7 @@ h1.box {
 }
 
 .paragraph-countries {
-  font-size: 2.5vw;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
 }
 
 /* Three image containers (use 25% for four, and 50% for two, etc) */
@@ -190,15 +217,33 @@ h1.box {
   object-fit: cover;
 }
 
+img {
+  max-width: 100%;
+}
+
 .mobile-animal-hint {
   display: none;
 }
 
-@media screen and (max-width: 500px), (hover: none) {
-  .column {
-    width: 100%;
+@media screen and (max-width: 580px), (hover: none) {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
+  .row::after {
+    display: none;
+  }
+
+  .column {
+    width: auto;
+    flex: none;
+    padding: 0;
+  }
+}
+
+@media screen and (max-width: 500px), (hover: none) {
   .desktop-animal-hint {
     display: none;
   }
@@ -233,7 +278,7 @@ cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4
 }
 
 .ai-text {
-  font-size: 2vw;
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
   color: var(--headings);
   text-align: center;
   font-family: "AmeliaFont"

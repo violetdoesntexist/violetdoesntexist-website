@@ -26,3 +26,61 @@ var x = setInterval(function() {
     document.getElementById("bday").innerHTML = "TODAY YAY :D";
   }
 }, 1000);
+
+var playingAnimalSound;
+var mobileOrTouch = window.matchMedia("(max-width: 500px), (hover: none)");
+
+function stopAnimalSound(audio) {
+  audio.pause();
+  if (audio.readyState > 0) {
+    audio.currentTime = 0;
+  }
+  if (playingAnimalSound === audio) {
+    playingAnimalSound = null;
+  }
+}
+
+function playAnimalSound(audio) {
+  if (mobileOrTouch.matches) {
+    return;
+  }
+  if (playingAnimalSound && playingAnimalSound !== audio) {
+    stopAnimalSound(playingAnimalSound);
+  }
+  if (audio.readyState > 0) {
+    audio.currentTime = 0;
+  }
+  playingAnimalSound = audio;
+  audio.play().catch(function(error) {
+    console.error("Could not play animal call audio:", error);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("[data-animal-sound]").forEach(function(animalLink) {
+    var audio = new Audio();
+    audio.preload = "none";
+    audio.src = animalLink.dataset.animalSound;
+
+    animalLink.addEventListener("pointerenter", function(event) {
+      if (event.pointerType !== "touch") {
+        playAnimalSound(audio);
+      }
+    });
+    animalLink.addEventListener("pointerleave", function() {
+      stopAnimalSound(audio);
+    });
+    animalLink.addEventListener("focus", function() {
+      playAnimalSound(audio);
+    });
+    animalLink.addEventListener("blur", function() {
+      stopAnimalSound(audio);
+    });
+  });
+
+  mobileOrTouch.addEventListener("change", function(event) {
+    if (event.matches && playingAnimalSound) {
+      stopAnimalSound(playingAnimalSound);
+    }
+  });
+});

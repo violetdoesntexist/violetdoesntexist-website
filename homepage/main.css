@@ -39,8 +39,23 @@ h1 {
         "ROND" 80;
 }
 
+h2 {
+    color: var(--secondary);
+    font-family: "Google Sans Flex", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 625;
+    font-style: normal;
+    font-size: 2.8vw;
+    line-height: 1.2em;
+    font-variation-settings:
+        "slnt" 0,
+        "wdth" 100,
+        "GRAD" 45,
+        "ROND" 80;
+}
+
 h1.box {
- color: var(--text-color);
+ color: var(--secondary);
  text-align: left;
 }
 
@@ -167,9 +182,29 @@ h1.box {
   padding: 2.5px;
 }
 
-@media screen and (max-width: 500px) {
+.animal-image {
+  display: block;
+  width: 85%;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.mobile-animal-hint {
+  display: none;
+}
+
+@media screen and (max-width: 500px), (hover: none) {
   .column {
     width: 100%;
+  }
+
+  .desktop-animal-hint {
+    display: none;
+  }
+
+  .mobile-animal-hint {
+    display: inline;
   }
 }
 
@@ -206,4 +241,9 @@ cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4
 
 .stamps {
   width: 200px;
+}
+
+.button:hover {
+  transform: scale(0.95, 0.9);
+  transition: transform 0.3s ease;
 }

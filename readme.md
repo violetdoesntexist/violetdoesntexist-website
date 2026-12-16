@@ -5,7 +5,7 @@
 
 ## Description
 
-This is the code for my personal website I use as a portfolio and for people that find me online to find my other platforms and work, this website was made fully without ai but I did use code thats not mine for some things (credited below).
+This is the code for my personal website I use as a portfolio and for people that find me online to find my other platforms and work and just as a general silly reflection of my personality.
 
 ## Getting Started
 
@@ -19,7 +19,7 @@ If you have questions feel free to contact me! :3
 
 ## Authors
 
-Violet Rufe
+Amelia Violet Rufe Viguiye
 
 ## Version History
 

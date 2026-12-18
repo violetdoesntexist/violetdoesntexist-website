@@ -8,7 +8,10 @@
 
   if (isReducedMotion || isMobileOrTouch) return;
 
+  const toggleButton = document.getElementById("oneko-toggle");
   const nekoEl = document.createElement("div");
+  let isEnabled = true;
+  let animationFrameId;
 
   let nekoPosX = 32;
   let nekoPosY = 32;
@@ -111,17 +114,31 @@
       mousePosY = event.clientY;
     });
 
-    window.requestAnimationFrame(onAnimationFrame);
+    animationFrameId = window.requestAnimationFrame(onAnimationFrame);
   }
 
   let lastFrameTimestamp;
 
+  function setEnabled(enabled) {
+    if (enabled === isEnabled) return;
 
-  function onAnimationFrame(timestamp) {
-    // Stops execution if the neko element is removed from DOM
-    if (!nekoEl.isConnected) {
+    isEnabled = enabled;
+    if (isEnabled) {
+      document.body.appendChild(nekoEl);
+      lastFrameTimestamp = undefined;
+      animationFrameId = window.requestAnimationFrame(onAnimationFrame);
       return;
     }
+
+    if (animationFrameId !== undefined) {
+      window.cancelAnimationFrame(animationFrameId);
+    }
+    animationFrameId = undefined;
+    nekoEl.remove();
+  }
+
+  function onAnimationFrame(timestamp) {
+    if (!isEnabled || !nekoEl.isConnected) return;
     if (!lastFrameTimestamp) {
       lastFrameTimestamp = timestamp;
     }
@@ -129,7 +146,7 @@
       lastFrameTimestamp = timestamp
       frame()
     }
-    window.requestAnimationFrame(onAnimationFrame);
+    animationFrameId = window.requestAnimationFrame(onAnimationFrame);
   }
 
   function setSprite(name, frame) {
@@ -240,6 +257,15 @@
 
   document.head.appendChild(style);
   nekoEl.addEventListener('click', explodeHearts);
+
+  if (toggleButton) {
+    toggleButton.hidden = false;
+    toggleButton.addEventListener("click", function () {
+      setEnabled(!isEnabled);
+      toggleButton.textContent = isEnabled ? "Disable oneko" : "Enable oneko";
+      toggleButton.classList.toggle("oneko-disabled", !isEnabled);
+    });
+  }
 
   function frame() {
     frameCount += 1;

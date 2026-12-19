@@ -84,3 +84,25 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
 });
+
+const toggleThemeButton = document.getElementById("theme-toggle");
+let isEnabled = false;
+if (toggleThemeButton) {
+    toggleThemeButton.hidden = false;
+    toggleThemeButton.addEventListener("click", function () {
+      isEnabled = !isEnabled;
+      if (isEnabled) {
+        document.documentElement.style.setProperty('--primary-bg-color', '#181216');
+        document.documentElement.style.setProperty('--primary-color', '#f3d9e8');
+        document.documentElement.style.setProperty('--text-color', '#30202a');
+        document.documentElement.style.setProperty('--secondary', '#59324f');
+        document.documentElement.style.setProperty('--headings', '#f4b2e2');
+      } else {
+        document.documentElement.style.setProperty('--primary-bg-color', '#1A1423');
+        document.documentElement.style.setProperty('--primary-color', '#C9C9EE');
+        document.documentElement.style.setProperty('--text-color', '#053225');
+        document.documentElement.style.setProperty('--secondary', '#336699');
+        document.documentElement.style.setProperty('--headings', '#23F0C7');
+      }
+    });
+}

@@ -114,7 +114,7 @@ h1.box {
   text-decoration: none;
   font-size: 1.8vw;
   cursor: pointer;
-  border-radius: 35px;
+  border-radius: 999px;
   font-family: "Google Sans Flex", sans-serif;
   font-optical-sizing: auto;
   font-weight: 650;
@@ -297,6 +297,6 @@ cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4
 }
 
 .button:hover {
-  transform: scale(0.95, 0.9);
+  transform: scale(0.95);
   transition: transform 0.3s ease;
 }
